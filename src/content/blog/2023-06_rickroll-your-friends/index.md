@@ -3,14 +3,23 @@ title: "Let's RickRoll!"
 slug: rickroll-your-friends
 description: "A showcase of rickroller, a website to RickRoll your friends like a pro. I will discuss usage, design, implementation, and more!"
 pubDate: '2023-06-12'
-updatedDate: '2024-12-18'
+updatedDate: '2026-12-10'
 heroImage: './da54711e-4669-4ab2-8ce5-e6db16d1fefa.png'
 tags: ['rickroll', 'python', 'programming-blogs', 'showhashnode']
 ---
 
 I while back, I was looking for a fun project to test open-source best practices (docker, GitHub Actions, etc). I came up with "rickroller", the perfect tool to rickroll your friends like a pro!i
 
-In this article, I want to share with you my vision of a perfect RickRoll prank (demo ⮕ [https://rroll.derlin.ch](https://rroll.derlin.ch)), and some interesting aspects of its implementation. If you want to learn more about open-source best practices, have a look at the README (⮕ [https://github.com/derlin/rickroller](https://github.com/derlin/rickroller)).
+In this article, I want to share with you my vision of a perfect RickRoll prank, and some interesting aspects of its implementation. If you want to learn more about open-source best practices, have a look at the README (⮕ [https://github.com/derlin/rickroller](https://github.com/derlin/rickroller)).
+
+> [!WARNING] Update (December 2026): the demo is gone
+> The public demo at `rroll.derlin.ch` is offline for good. For a security tool, a rickrolled page
+> and a phishing page are the same thing. Google Safe Browsing, Fortinet and others ended up
+> flagging my whole `derlin.ch` domain, not only the demo.
+>
+> You can still run rickroller yourself in one command:
+> `docker run --rm -p 8080:8080 derlin/rickroller:latest`.
+> The full story is in the [README](https://github.com/derlin/rickroller#why-is-there-no-public-demo).
 
 ---
 
@@ -60,11 +69,11 @@ View 1 is the prankster interface, where he can choose which original URL (web p
 
 ## The final result
 
-My Rickroller implementation is a simple [Python Flask](http://flask.palletsprojects.com/) app. You can test it at [https://rroll.derlin.ch](https://rroll.derlin.ch) (hosted by the awesome PaaS ♡ [**Divio**](https://docs.divio.com) ♡).
+My Rickroller implementation is a simple [Python Flask](http://flask.palletsprojects.com/) app. The demo ran at `rroll.derlin.ch` (hosted by the awesome PaaS ♡ [**Divio**](https://docs.divio.com) ♡) until I had to take it down. To test it today, run `docker run --rm -p 8080:8080 derlin/rickroller:latest` and open [http://localhost:8080](http://localhost:8080).
 
 Here is the view to create a rickroll (view 1):
 
-[![preview](./wx03wal2ruyr9dv1tj88.png)](https://tinyurl.eu.aldryn.io)
+![preview](./wx03wal2ruyr9dv1tj88.png)
 
 Try to enter a URL, then interact with the fake page. You should end up on:
 
@@ -206,7 +215,7 @@ But wait, if a video doesn't autoplay, a GIF definitely will! If we can't have s
 
 ![oops giphy](./ox2pzxnrq9gec4sygo5p.png)
 
-To avoid another abrupt disappearance, I downloaded a gif from [tenor.com](http://tenor.com) that is now served directly by my server. This is what you see in the final result: [http://rroll.derlin.ch/gotcha](http://rroll.derlin.ch/gotcha)
+To avoid another abrupt disappearance, I downloaded a gif from [tenor.com](http://tenor.com) that is now served directly by my server. This is what you see in the final result, on the `/gotcha` page.
 
 ### The URL shortener disguise
 
@@ -272,6 +281,8 @@ print(safe_get('https://dev.to'))
 
 ## The deployment
 
+*(Update, December 2026: both instances described below are gone. See the note at the top.)*
+
 With all this in place, time to deploy. I manage the release cycle and the publication of the docker images (ARM + AMD) to DockerHub with GitHub Actions.
 
 I have one instance running on Google Cloud Run that uses the free MongoDB database from mongodb.com. I can redeploy it at any time using a manually triggered GitHub Action. However, since I do not want to invest too much into it, I use the cheapest Cloud Run instance and everything is slow (the instance stops and starts for each request).
@@ -284,6 +295,6 @@ For the actual demo, I host another instance on [divio.com](https://docs.divio.c
 
 What started as a dumb and easy project (code-wise) turned up to be a bit challenging. I really enjoyed going the extra mile (deployment, release management, etc) and learned a lot along the way. I can only encourage you to start your own fun project and do the same!
 
-I hope you enjoyed the read and learned something. Please, go ahead and play with the demo: Long live RickRoller!
+I hope you enjoyed the read and learned something. Please, go ahead and run your own: Long live RickRoller!
 
 With love, [@derlin](https://derlin.ch)
